@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>هل تناسبك مهنة منسقة الفعاليات والمؤتمرات؟</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4fb;--card:#fff;--ink:#1e1b3a;--mute:#6a6783;--acc:#5b2a9d;--acc2:#e8a317;--ok:#0e8a7d;--line:#e2deef;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15122a;--card:#201c3c;--ink:#f0eefb;--mute:#a9a5c6;--acc:#b58cf0;--acc2:#f1b73a;--ok:#4cc3b5;--line:#352f5c}}
+:root[data-theme="dark"]{--bg:#15122a;--card:#201c3c;--ink:#f0eefb;--mute:#a9a5c6;--acc:#b58cf0;--acc2:#f1b73a;--ok:#4cc3b5;--line:#352f5c}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,Tahoma,Arial,sans-serif;line-height:1.7}
+main{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.5rem;font-weight:800;margin:8px 0 4px;line-height:1.4}
+.sub{color:var(--mute);margin:0 0 16px}
+.path{display:flex;gap:6px;overflow-x:auto;padding:4px 0 12px;margin-bottom:8px}
+.path span{flex:none;font-size:.78rem;padding:4px 10px;border:1.5px solid var(--line);border-radius:99px;background:var(--card);color:var(--mute)}
+.path span.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.tabs button{font:inherit;font-weight:600;padding:10px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:18px}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--acc2);transition:width .3s}
+.q{font-size:1.1rem;font-weight:600;margin:0 0 14px}
+.opt{display:block;width:100%;text-align:right;font:inherit;padding:12px 14px;margin-bottom:8px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opt:hover{border-color:var(--acc)}
+.opt:focus-visible,.tabs button:focus-visible,.go:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.opt.best{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.opt.pick:not(.best){border-color:var(--acc2)}
+.tip{margin:10px 0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--acc2) 18%,var(--card));font-size:.92rem}
+.go{font:inherit;font-weight:600;padding:11px 20px;border:0;border-radius:12px;background:var(--acc);color:#fff;cursor:pointer;margin-top:6px}
+.big{font-size:2.6rem;font-weight:800;color:var(--acc);margin:0;line-height:1.2}
+.row{margin:10px 0}.row b{display:flex;justify-content:space-between;font-size:.92rem;font-weight:600}
+.row .bar{margin:4px 0 0}.row .bar i{background:var(--acc)}
+.note{color:var(--mute);font-size:.85rem;margin-top:14px}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>هل تناسبك مهنة منسقة الفعاليات والمؤتمرات؟</h1>
+<p class="sub">اختباران قصيران يساعدانك على معرفة ميولك وقدراتك في هذا المسار.</p>
+<div class="path" id="path"></div>
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" id="t0">اختبار الميول</button>
+<button role="tab" aria-selected="false" id="t1">اختبار المواقف</button>
+</div>
+<div class="card" id="box"></div>
+<p class="note">النتيجة مؤشر استرشادي يساعدك على التفكير، وليست حكمًا نهائيًا على قدراتك.</p>
+</main>
+<script>
+var STEPS=["متدربة تنظيم فعاليات","مساعدة منسقة فعاليات","منسقة فعاليات","أخصائية تنظيم مؤتمرات","مديرة فعاليات ومؤتمرات"];
+var DIMS={org:"التنظيم والتخطيط",peo:"التواصل والضيافة",cre:"الابتكار والتصميم",cal:"الأرقام والميزانيات"};
+var INT=[
+["أستمتع بترتيب الجداول والتفاصيل حتى يسير كل شيء في وقته.","org"],
+["أحب وضع قوائم مهام وخطة زمنية قبل أي مناسبة.","org"],
+["أرتاح عندما أتابع عدة أمور في وقت واحد دون أن يفوتني شيء.","org"],
+["أحب استقبال الناس وجعلهم يشعرون بالترحيب.","peo"],
+["أستطيع التحدث مع أشخاص لا أعرفهم بسهولة.","peo"],
+["أستمتع بالتنسيق مع الموردين والمتحدثين والفرق المختلفة.","peo"],
+["أحب ابتكار أفكار لحفلة أو معرض أو مؤتمر وتصور شكله.","cre"],
+["أنتبه لتفاصيل الديكور والألوان والإضاءة في أي مكان.","cre"],
+["أحب إيجاد حلول جديدة عندما لا ينجح الحل المعتاد.","cre"],
+["لا أمانع متابعة تكاليف الحدث ومقارنة عروض الأسعار.","cal"],
+["أحب التحقق من أعداد الحضور والمقاعد والكميات.","cal"],
+["أستطيع الالتزام بميزانية محددة دون تجاوزها.","cal"]];
+var OPTS=["أميل لذلك كثيرًا","أحيانًا","لا يناسبني"];
+var SCN=[
+{q:"قبل افتتاح المؤتمر بساعة، تعطل جهاز العرض في القاعة الرئيسية. ماذا تفعلين؟",
+o:[["أستدعي فريق التقنية فورًا، وأجهز جهازًا احتياطيًا، وأخبر المتحدث بالتعديل.",2],["أنتظر حتى يصلح الفريق الجهاز وأراقب الوضع.",1],["أؤجل الافتتاح دون إبلاغ أحد حتى يعمل الجهاز.",0]],
+t:"الأفضل: التصرف السريع، وجود خطة بديلة، وإبلاغ الأطراف المعنية."},
+{q:"وصل ضيف رئيسي متأخرًا ساعتين وبرنامج اليوم مزدحم. ماذا تفعلين؟",
+o:[["أعيد ترتيب الجلسات مع المنظمين، وأبلغ المتحدثين والحضور بالجدول المحدث.",2],["ألغي جلسة من البرنامج دون الرجوع لأحد.",0],["أترك البرنامج كما هو وأرى ما سيحدث.",1]],
+t:"الأفضل: مرونة في الجدول وتواصل واضح مع الجميع."},
+{q:"اكتشفت أن تكلفة الضيافة تجاوزت الميزانية بنحو ١٠٪ قبل الحدث بأسبوع.",
+o:[["أراجع البنود، وأطلب عروضًا بديلة، وأعرض الخيارات على مديرتي.",2],["أخفض جودة الضيافة بصمت.",1],["أتجاهل الأمر وأنتظر نهاية الحدث.",0]],
+t:"الأفضل: مراجعة الأرقام مبكرًا وعرض بدائل على صاحبة القرار."},
+{q:"اختلف عضوان في فريقك على مهمة قبل الحدث بيوم.",
+o:[["أسمع الطرفين، وأوزع المهام بوضوح، وأذكرهما بهدف الفريق.",2],["أطلب منهما حل الخلاف وحدهما.",1],["أنحاز لأحدهما دون الاستماع للآخر.",0]],
+t:"الأفضل: الاستماع، ثم توضيح الأدوار، ثم إبقاء التركيز على الهدف."},
+{q:"سجّل ٣٠٠ شخص في فعالية، وقاعتك تتسع لـ ٢٥٠ فقط.",
+o:[["أبحث عن قاعة أكبر أو أفتح قاعة إضافية بشاشة بث، وأبلغ المسجلين.",2],["أقبل الجميع وأترك بعضهم واقفين.",0],["أعتذر من الأشخاص الأخيرين دون بدائل.",1]],
+t:"الأفضل: إيجاد حل يخدم الجميع قبل الحدث، مع إبلاغ واضح."}];
+var box=document.getElementById("box"),path=document.getElementById("path");
+function drawPath(n){path.innerHTML=STEPS.map(function(s,i){return '<span class="'+(i==n?'on':'')+'">'+s+'</span>'}).join("")}
+drawPath(-1);
+var tabs=[document.getElementById("t0"),document.getElementById("t1")];
+tabs[0].onclick=function(){sel(0);startInt()};tabs[1].onclick=function(){sel(1);startScn()};
+function sel(i){tabs.forEach(function(b,j){b.setAttribute("aria-selected",i==j)});drawPath(-1)}
+function bar(i,n){return '<div class="bar"><i style="width:'+Math.round(i/n*100)+'%"></i></div>'}
+var i,sc;
+function startInt(){i=0;sc={org:0,peo:0,cre:0,cal:0};showInt()}
+function showInt(){
+if(i>=INT.length)return resInt();
+box.innerHTML=bar(i,INT.length)+'<p class="q">'+INT[i][0]+'</p>'+OPTS.map(function(o,k){return '<button class="opt" data-k="'+k+'">'+o+'</button>'}).join("");
+box.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){sc[INT[i][1]]+=2-(+b.dataset.k);i++;showInt()}})}
+function resInt(){
+var W={org:1.2,peo:1.2,cre:.8,cal:.8},t=0,k;
+for(k in sc)t+=sc[k]*W[k];
+var fit=Math.round(t/24*100),lvl=fit>=75?"توافق عالٍ":fit>=50?"توافق متوسط":"توافق منخفض حاليًا";
+var msg=fit>=75?"ميولك قريبة جدًا من طبيعة عمل منسقة الفعاليات.":fit>=50?"لديك ميول جيدة، ويمكن أن تنمو عبر التدريب والتجربة.":"قد تفضلين أدوارًا أخرى في القطاع السياحي، ويمكنك تجربة التدريب قبل القرار.";
+var top=Object.keys(sc).sort(function(a,b){return sc[b]-sc[a]})[0];
+box.innerHTML='<p class="big">'+fit+'٪</p><p class="q">'+lvl+'</p><p>'+msg+'</p>'+
+Object.keys(DIMS).map(function(d){return '<div class="row"><b><span>'+DIMS[d]+'</span><span>'+sc[d]+' من ٦</span></b><div class="bar"><i style="width:'+sc[d]/6*100+'%"></i></div></div>'}).join("")+
+'<p>أقوى ميل عندك: <b>'+DIMS[top]+'</b></p><button class="go" id="again">إعادة الاختبار</button> <button class="go" id="nx" style="background:var(--ink);color:var(--bg)">جربي اختبار المواقف</button>';
+document.getElementById("again").onclick=startInt;
+document.getElementById("nx").onclick=function(){sel(1);startScn()}}
+var tot,done;
+function startScn(){i=0;tot=0;showScn()}
+function showScn(){
+if(i>=SCN.length)return resScn();
+done=false;var s=SCN[i];
+box.innerHTML=bar(i,SCN.length)+'<p class="q">'+s.q+'</p>'+s.o.map(function(o,k){return '<button class="opt" data-k="'+k+'">'+o[0]+'</button>'}).join("")+'<div id="fb"></div>';
+box.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){
+if(done)return;done=true;var k=+b.dataset.k;tot+=s.o[k][1];b.classList.add("pick");
+box.querySelectorAll(".opt").forEach(function(x){if(s.o[+x.dataset.k][1]==2)x.classList.add("best")});
+document.getElementById("fb").innerHTML='<div class="tip">'+s.t+'</div><button class="go" id="n">'+(i==SCN.length-1?"عرض النتيجة":"السؤال التالي")+'</button>';
+var n=document.getElementById("n");n.focus();n.onclick=function(){i++;showScn()}}})}
+function resScn(){
+var st=tot>=10?4:tot>=8?3:tot>=6?2:tot>=4?1:0;
+var lv=["تحتاجين إلى تدريب عملي، وهذا طبيعي في البداية.","لديك أساس جيد، وتحتاجين لخبرة ميدانية.","تتصرفين بوعي في المواقف المعتادة.","تفكرين بتنظيم وتعاملين الضغط بهدوء.","تفكيرك قريب من إدارة الفعاليات الكبرى."][st];
+drawPath(st);
+box.innerHTML='<p class="big">'+tot+' من ١٠</p><p class="q">أقرب مرحلة لمهاراتك الآن: '+STEPS[st]+'</p><p>'+lv+'</p><p>المسار الوظيفي أعلاه يوضح المرحلة المقترحة، وتتقدمين فيه بالخبرة والتدريب.</p><button class="go" id="again">إعادة الاختبار</button>';
+document.getElementById("again").onclick=startScn}
+startInt();
+</script>
+</body>
+</html>
